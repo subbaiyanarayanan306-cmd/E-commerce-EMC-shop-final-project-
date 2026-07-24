@@ -12,9 +12,10 @@
   "type": "commonjs",
   "dependencies": {
     "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "firebase": "^12.16.0",
-    "mongoose": "^9.7.4",
+    "mongoose": "^9.8.0",
     "mongoosh": "^0.0.7",
     "multer": "^2.2.0",
     "razorpay": "^2.9.8"

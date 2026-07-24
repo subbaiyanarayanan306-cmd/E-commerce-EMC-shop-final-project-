@@ -8,9 +8,22 @@ app.use(express.json());
 
 const port = 5000;
 
-mongoose.connect("mongodb://127.0.0.1:27017/EMC").then(function () {
-    console.log("DB CONNECTED SUCCESSFULLY")
+// mongoose.connect("mongodb://127.0.0.1:27017/EMC").then(function () {
+//     console.log("DB CONNECTED SUCCESSFULLY")
+// })
+
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
+require("dotenv").config();
+
+mongoose.connect(process.env.MONGO_URL)
+.then(() => {
+    console.log("DB CONNECTED SUCCESSFULLY");
 })
+.catch((err) => {
+    console.log("DB CONNECTION ERROR", err);
+});
 
 const cartRoute = require("./routes/cartRoutes");
 
