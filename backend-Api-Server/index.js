@@ -15,6 +15,10 @@ const port = 5000;
 const dns = require("dns");
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
+app.get("/", (req, res) => {
+    res.json({ status: "API is running", message: "Backend is live 🚀" });
+});
+
 require("dotenv").config();
 
 mongoose.connect(process.env.MONGO_URL)
