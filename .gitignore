@@ -1,0 +1,18 @@
+# Frontend
+Frontend-Ui/node_modules/
+Frontend-Ui/dist/
+Frontend-Ui/.env
+
+# Backend
+backend-Api-Server/node_modules/
+backend-Api-Server/.env
+
+# Logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
