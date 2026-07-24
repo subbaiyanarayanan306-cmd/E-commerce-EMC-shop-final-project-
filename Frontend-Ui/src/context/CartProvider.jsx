@@ -15,7 +15,7 @@ function CartProvider({ children }) {
       if (!user) return;
 
       const response = await axios.get(
-        `http://localhost:5000/cart/${user.uid}`,
+        `${import.meta.env.VITE_API_URL}/cart/${user.uid}`,
       );
 
       setCart(response.data.cart);
@@ -25,9 +25,12 @@ function CartProvider({ children }) {
   };
 
   // GET THE PRODUCT :
+  console.log(import.meta.env.VITE_API_URL);
   async function getProducts() {
     try {
-      const response = await axios.get("http://localhost:5000/products");
+      // const response = await axios.get("http://localhost:5000/products");
+      const response = await axios.get(`${import.meta.env.VITE_API_URL}/products`);
+      console.log(response)
       setProducts(response.data);
     } catch (error) {
       console.log(error);

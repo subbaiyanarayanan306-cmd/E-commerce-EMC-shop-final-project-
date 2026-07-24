@@ -16,7 +16,8 @@ const Home = () => {
         return;
       }
 
-      await axios.post("http://localhost:5000/cart", {
+      // await axios.post("http://localhost:5000/cart", {
+      await axios.post(`${import.meta.env.VITE_API_URL}/cart`, {
         userId: user.uid,
         productId: product._id,
         title: product.name,

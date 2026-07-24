@@ -17,7 +17,8 @@ const Cart = () => {
   const removeProduct = async (productId) => {
     const user = auth.currentUser;
 
-    await axios.delete(`http://localhost:5000/cart/${user.uid}/${productId}`);
+    // await axios.delete(`http://localhost:5000/cart/${user.uid}/${productId}`);
+    await axios.delete(`${import.meta.env.VITE_API_URL}/cart/${user.uid}/${productId}`);
 
     getCart();
   };

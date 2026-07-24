@@ -12,7 +12,7 @@ const AddProduct = () => {
   async function handleAddProduct(e) {
     e.preventDefault();
     try {
-      const responce = await axios.post("http://localhost:5000/products", {
+      const responce = await axios.post(`${import.meta.env.VITE_API_URL}/products`, {
         name,
         price,
         image,

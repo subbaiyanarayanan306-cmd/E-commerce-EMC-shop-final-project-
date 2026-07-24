@@ -14,7 +14,8 @@ const Checkout = () => {
   try {
     // Create order from backend
     const response = await axios.post(
-      "http://localhost:5000/payment/create-order",
+      // "http://localhost:5000/payment/create-order",
+      `${import.meta.env.VITE_API_URL}/payment/create-order`,
       {
         amount: totalAmount,
       }

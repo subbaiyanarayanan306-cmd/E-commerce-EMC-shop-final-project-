@@ -16,7 +16,9 @@ const ManageProduct = () => {
 
   async function getProduct() {
     try {
-      const responce = await axios.get("http://localhost:5000/products");
+      // const responce = await axios.get("http://localhost:5000/products");
+      const responce = await axios.get(`${import.meta.env.VITE_API_URL}/products`);
+        console.log("API RESPONSE:", responce.data);
       setProduct(responce.data);
     } catch (error) {
       console.log(error);
@@ -25,7 +27,8 @@ const ManageProduct = () => {
 
   async function deleteproduct(id) {
     try {
-      await axios.delete(`http://localhost:5000/products/${id}`);
+      // await axios.delete(`http://localhost:5000/products/${id}`);
+      await axios.delete(`${import.meta.env.VITE_API_URL}/products/${id}`);
 
       setProduct(product.filter((item) => item._id !== id));
       getProduct();
@@ -46,7 +49,8 @@ const ManageProduct = () => {
   // UPDATION CODE :
   async function updateProduct() {
     try {
-      await axios.put(`http://localhost:5000/products/${editId}`, {
+      // await axios.put(`http://localhost:5000/products/${editId}`, {
+      await axios.put(`${import.meta.env.VITE_API_URL}/products/${editId}`, {
         name,
         price,
         stock,
