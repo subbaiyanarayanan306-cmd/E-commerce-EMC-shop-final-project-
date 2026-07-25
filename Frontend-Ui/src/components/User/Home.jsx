@@ -25,7 +25,7 @@ const Home = () => {
         price: product.price,
       });
 
-      // getCard();
+      getCart();
 
       alert("Product Added Successfully");
     } catch (error) {
