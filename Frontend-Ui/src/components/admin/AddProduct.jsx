@@ -12,27 +12,27 @@ const AddProduct = () => {
   async function handleAddProduct(e) {
     e.preventDefault();
     try {
-      // const responce = await axios.post(
-      //   `${import.meta.env.VITE_API_URL}/products`,
-      //   {
-      //     // name,
-      //     // price,
-      //     // image,
-      //     // description,
-      //     // category,
-      //     // stock,
-      //   },
-      // );
-      const formData = new FormData();
+      const responce = await axios.post(
+        `${import.meta.env.VITE_API_URL}/products`,
+        {
+          name,
+          price,
+          image,
+          description,
+          category,
+          stock,
+        },
+      );
+      // const formData = new FormData();
 
-      formData.append("name", name);
-      formData.append("price", price);
-      formData.append("category", category);
-      formData.append("description", description);
-      formData.append("stock", stock);
-      formData.append("image", image);
+      // formData.append("name", name);
+      // formData.append("price", price);
+      // formData.append("category", category);
+      // formData.append("description", description);
+      // formData.append("stock", stock);
+      // formData.append("image", image);
 
-      await axios.post(`${import.meta.env.VITE_API_URL}/products`, formData);
+      // await axios.post(`${import.meta.env.VITE_API_URL}/products`, formData);
 
       alert("Product Added Successfully");
       setName("");
