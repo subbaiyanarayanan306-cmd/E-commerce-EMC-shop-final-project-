@@ -6,20 +6,34 @@ const AddProduct = () => {
   const [price, setPrice] = useState("");
   const [category, setCategory] = useState("");
   const [description, setDescription] = useState("");
-  const [image, setImage] = useState("");
+  const [image, setImage] = useState(null);
   const [stock, setStock] = useState("");
 
   async function handleAddProduct(e) {
     e.preventDefault();
     try {
-      const responce = await axios.post(`${import.meta.env.VITE_API_URL}/products`, {
-        name,
-        price,
-        image,
-        description,
-        category,
-        stock,
-      });
+      // const responce = await axios.post(
+      //   `${import.meta.env.VITE_API_URL}/products`,
+      //   {
+      //     // name,
+      //     // price,
+      //     // image,
+      //     // description,
+      //     // category,
+      //     // stock,
+      //   },
+      // );
+      const formData = new FormData();
+
+      formData.append("name", name);
+      formData.append("price", price);
+      formData.append("category", category);
+      formData.append("description", description);
+      formData.append("stock", stock);
+      formData.append("image", image);
+
+      await axios.post(`${import.meta.env.VITE_API_URL}/products`, formData);
+
       alert("Product Added Successfully");
       setName("");
       setPrice("");
@@ -48,7 +62,7 @@ const AddProduct = () => {
             <input
               type="text"
               value={name}
-              onChange={(e)=>setName(e.target.value)}
+              onChange={(e) => setName(e.target.value)}
               placeholder="Enter product name"
               className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
             />
@@ -62,8 +76,8 @@ const AddProduct = () => {
               </label>
               <input
                 type="number"
-                  value={price}
-              onChange={(e)=>setPrice(e.target.value)}
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
                 placeholder="₹ 0.00"
                 className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
               />
@@ -75,8 +89,8 @@ const AddProduct = () => {
               </label>
               <input
                 type="number"
-                  value={stock}
-              onChange={(e)=>setStock(e.target.value)}
+                value={stock}
+                onChange={(e) => setStock(e.target.value)}
                 placeholder="Available quantity"
                 className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
               />
@@ -87,7 +101,11 @@ const AddProduct = () => {
             <label className="block text-sm font-medium text-gray-700 mb-2">
               Category
             </label>
-            <select  value={category} onChange={(e)=>setCategory(e.target.value)}  className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none">
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+            >
               <option>Select Category</option>
               <option>Electronics</option>
               <option>Fashion</option>
@@ -102,8 +120,8 @@ const AddProduct = () => {
               Description
             </label>
             <textarea
-                 value={description}
-              onChange={(e)=>setDescription(e.target.value)}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
               rows="4"
               placeholder="Write product description..."
               className="w-full rounded-lg border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none resize-none"
@@ -116,8 +134,8 @@ const AddProduct = () => {
               Product Image
             </label>
             <input
-               value={image}
-              onChange={(e)=>setImage(e.target.value)}
+              //  value={image}
+              onChange={(e) => setImage(e.target.files[0])}
               type="file"
               className="w-full rounded-lg border border-gray-300 p-3 file:bg-blue-600 file:text-white file:border-0 file:px-4 file:py-2 file:rounded-md file:cursor-pointer hover:file:bg-blue-700"
             />

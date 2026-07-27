@@ -1,11 +1,11 @@
 # Frontend
 Frontend-Ui/node_modules/
 Frontend-Ui/dist/
-Frontend-Ui/.env
+# Frontend-Ui/.env
 
 # Backend
 backend-Api-Server/node_modules/
-backend-Api-Server/.env
+# backend-Api-Server/.env
 
 # Logs
 *.log

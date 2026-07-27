@@ -15,8 +15,12 @@ const ReadProduct = async (req, res) => {
 // CREATE THE PRODUCT :
 const addProduct = async (req, res) => {
   try {
-    const product = new Product(req.body);
-     image: req.file ? req.file.filename : "",
+    const product = new Product({
+      ...req.body,
+      image: req.file ? req.file.filename : "",
+
+    });
+
     await product.save();
     res.json(product);
   } catch (error) {
@@ -43,9 +47,9 @@ const updateProduct = async (req, res) => {
 
 const deleteProduct = async (req, res) => {
   try {
-     await Product.findByIdAndDelete(req.params.id);
+    await Product.findByIdAndDelete(req.params.id);
     res.json({
-      message:"Product deleted successfully"
+      message: "Product deleted successfully"
     });
   } catch (error) {
     res.status(500).json(error);

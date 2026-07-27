@@ -5,6 +5,7 @@ import { auth } from "../../config/config";
 
 const Home = () => {
   const { products, getCart } = useContext(cartcontext);
+  console.log("Products : ",products)
 
   // TO ADD THE CART :
   const addToCart = async (product) => {
@@ -49,7 +50,8 @@ const Home = () => {
           >
             <div className="h-48 bg-gray-200 rounded-xl mb-5 flex items-center justify-center">
               <img
-                src={product.image}
+                // src={product.image}
+                src={`${import.meta.env.VITE_API_URL}/uploads/${product.image}`}
                 alt={product.name}
                 className="w-48 h-48 object-cover"
               />

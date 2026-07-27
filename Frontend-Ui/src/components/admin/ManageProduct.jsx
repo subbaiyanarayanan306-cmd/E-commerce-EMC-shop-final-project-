@@ -17,15 +17,17 @@ const ManageProduct = () => {
   async function getProduct() {
     try {
       // const responce = await axios.get("http://localhost:5000/products");
-      const responce = await axios.get(`${import.meta.env.VITE_API_URL}/products`);
-        console.log("API RESPONSE:", responce.data);
+      const responce = await axios.get(
+        `${import.meta.env.VITE_API_URL}/products`,
+      );
+      console.log("API RESPONSE:", responce.data);
       setProduct(responce.data);
     } catch (error) {
       console.log(error);
     }
   }
 
-  async function deleteproduct(id) {
+  async function deleteProduct(id) {
     try {
       // await axios.delete(`http://localhost:5000/products/${id}`);
       await axios.delete(`${import.meta.env.VITE_API_URL}/products/${id}`);
