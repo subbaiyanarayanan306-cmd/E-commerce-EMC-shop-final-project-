@@ -43,7 +43,7 @@ const updateProduct = async (req, res) => {
   }
 }
 
-// UPDATE THE PRODUCT :
+// DELETE THE PRODUCT :
 
 const deleteProduct = async (req, res) => {
   try {
