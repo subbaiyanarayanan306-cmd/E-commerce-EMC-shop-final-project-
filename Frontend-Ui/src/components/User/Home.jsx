@@ -5,7 +5,7 @@ import { auth } from "../../config/config";
 
 const Home = () => {
   const { products, getCart } = useContext(cartcontext);
-  console.log("Products : ",products)
+  console.log("Products : ", products);
 
   // TO ADD THE CART :
   const addToCart = async (product) => {
@@ -30,11 +30,14 @@ const Home = () => {
 
       alert("Product Added Successfully");
     } catch (error) {
-      console.log(error);
+      // console.log(error);
+      console.log("Full Error:", error);
+      console.log("Response:", error.response);
+      console.log("Data:", error.response?.data);
+
+      alert(error.response?.data?.message || "Unknown Error");
     }
   };
-
-  
 
   return (
     <div className="min-h-screen bg-gray-100 py-10 px-6">
