@@ -1,7 +1,7 @@
-const express = require('express');
-const cors = require('cors');
-const mongoose = require('mongoose');
-const productRoutes = require("./routes/productRoutes")
+const express = require("express");
+const cors = require("cors");
+const mongoose = require("mongoose");
+const productRoutes = require("./routes/productRoutes");
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -16,18 +16,19 @@ const dns = require("dns");
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 app.get("/", (req, res) => {
-    res.json({ status: "API is running", message: "Backend is live 🚀" });
+  res.json({ status: "API is running", message: "Backend is live 🚀" });
 });
 
 require("dotenv").config();
 
-mongoose.connect(process.env.MONGO_URL)
-.then(() => {
+mongoose
+  .connect(process.env.MONGO_URL)
+  .then(() => {
     console.log("DB CONNECTED SUCCESSFULLY");
-})
-.catch((err) => {
+  })
+  .catch((err) => {
     console.log("DB CONNECTION ERROR", err);
-});
+  });
 
 const cartRoute = require("./routes/cartRoutes");
 
@@ -42,5 +43,5 @@ app.use("/products", productRoutes);
 app.use("/uploads", express.static("uploads"));
 
 app.listen(port, () => {
-    console.log(`Server started on :http://localhost:${port}`)
-})
+  console.log(`Server started on :http://localhost:${port}`);
+});

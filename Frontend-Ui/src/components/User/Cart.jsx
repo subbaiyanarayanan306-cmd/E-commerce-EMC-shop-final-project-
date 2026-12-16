@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { cartcontext } from "../../context/CartProvider";
 import { auth } from "../../config/config";
 import axios from "axios";
